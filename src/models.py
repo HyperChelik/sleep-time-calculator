@@ -36,7 +36,7 @@ class TimeValue:
         return TimeValue(total // 60, total % 60)
 
     def subtract_minutes(self, delta: int) -> "TimeValue":
-        total = (self.hours * 60 + self.minutes - delta)
+        total = (self.hours * 60 + self.minutes - delta) % (24 * 60)
         return TimeValue(total // 60, total % 60)
 
     def __str__(self) -> str:
